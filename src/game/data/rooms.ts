@@ -20,55 +20,55 @@ export interface EnemyCfg {
 
 export const ENEMY_CFG: Record<EnemyKind, EnemyCfg> = {
   minion_melee: {
-    hp: 105, speed: 148, r: 16, dmg: 42, gold: 20, xp: 14, size: 52, sprite: 'minion_melee', color: '#DC2626',
+    hp: 185, speed: 158, r: 16, dmg: 56, gold: 38, xp: 16, size: 52, sprite: 'minion_melee', color: '#DC2626',
     scaling: true, heavy: false, name: { en: 'Melee Minion', zh: '近战小兵' }
   },
   minion_caster: {
-    hp: 78, speed: 132, r: 15, dmg: 38, gold: 16, xp: 12, size: 50, sprite: 'minion_caster', color: '#A855F7',
+    hp: 140, speed: 140, r: 15, dmg: 52, gold: 34, xp: 14, size: 50, sprite: 'minion_caster', color: '#A855F7',
     scaling: true, heavy: false, name: { en: 'Caster Minion', zh: '远程小兵' }
   },
   minion_siege: {
-    hp: 340, speed: 105, r: 22, dmg: 82, gold: 65, xp: 38, size: 66, sprite: 'minion_siege', color: '#B45309',
-    scaling: true, heavy: false, name: { en: 'Siege Cannon', zh: '重装炮车' }
+    hp: 720, speed: 112, r: 22, dmg: 112, gold: 145, xp: 45, size: 66, sprite: 'minion_siege', color: '#B45309',
+    scaling: true, heavy: true, name: { en: 'Siege Cannon', zh: '重装炮车' }
   },
   raptor: {
-    hp: 96, speed: 235, r: 15, dmg: 44, gold: 18, xp: 13, size: 52, sprite: 'jungle_raptor', color: '#F97316',
+    hp: 180, speed: 245, r: 15, dmg: 58, gold: 36, xp: 16, size: 52, sprite: 'jungle_raptor', color: '#F97316',
     scaling: true, heavy: false, name: { en: 'Crimson Razorbeak', zh: '赤羽锋喙鸟' }
   },
   wolf: {
-    hp: 118, speed: 245, r: 16, dmg: 52, gold: 22, xp: 16, size: 54, sprite: 'void_mite', color: '#818CF8',
+    hp: 230, speed: 255, r: 16, dmg: 68, gold: 44, xp: 18, size: 54, sprite: 'void_mite', color: '#818CF8',
     scaling: true, heavy: false, name: { en: 'Gloom Murkwolf', zh: '暗影魔狼' }
   },
   krug: {
-    hp: 280, speed: 112, r: 24, dmg: 68, gold: 30, xp: 24, size: 70, sprite: 'jungle_krug', color: '#78716C',
-    scaling: true, heavy: false, name: { en: 'Ancient Stoneshell', zh: '远古石甲虫' }
+    hp: 560, speed: 122, r: 24, dmg: 88, gold: 75, xp: 30, size: 70, sprite: 'jungle_krug', color: '#78716C',
+    scaling: true, heavy: true, name: { en: 'Ancient Stoneshell', zh: '远古石甲虫' }
   },
   krug_small: {
-    hp: 95, speed: 162, r: 15, dmg: 36, gold: 11, xp: 9, size: 44, sprite: 'jungle_krug', color: '#A8A29E',
+    hp: 175, speed: 172, r: 15, dmg: 48, gold: 26, xp: 11, size: 44, sprite: 'jungle_krug', color: '#A8A29E',
     scaling: true, heavy: false, name: { en: 'Pebbleshell', zh: '小石甲虫' }
   },
   red_brute: {
-    hp: 1280, speed: 128, r: 36, dmg: 82, gold: 165, xp: 95, size: 116, sprite: 'jungle_red', color: '#EF4444',
-    scaling: true, heavy: false, name: { en: 'Cinder Bramblebrute', zh: '绯红荆棘树怪' }
+    hp: 2900, speed: 142, r: 36, dmg: 115, gold: 380, xp: 115, size: 116, sprite: 'jungle_red', color: '#EF4444',
+    scaling: true, heavy: true, name: { en: 'Cinder Bramblebrute', zh: '绯红荆棘树怪' }
   },
   blue_sentinel: {
-    hp: 1180, speed: 112, r: 36, dmg: 76, gold: 165, xp: 95, size: 116, sprite: 'jungle_blue', color: '#3B82F6',
-    scaling: true, heavy: false, name: { en: 'Arcane Crest Golem', zh: '苍蓝符文魔像' }
+    hp: 2700, speed: 126, r: 36, dmg: 108, gold: 380, xp: 115, size: 116, sprite: 'jungle_blue', color: '#3B82F6',
+    scaling: true, heavy: true, name: { en: 'Arcane Crest Golem', zh: '苍蓝符文魔像' }
   },
   turret: {
-    hp: 2100, speed: 0, r: 40, dmg: 125, gold: 260, xp: 130, size: 150, sprite: 'turret', color: '#9333EA',
+    hp: 5200, speed: 0, r: 40, dmg: 165, gold: 560, xp: 160, size: 150, sprite: 'turret', color: '#9333EA',
     scaling: false, heavy: true, name: { en: 'Outer Turret', zh: '外塔' }
   },
   drake: {
-    hp: 3100, speed: 195, r: 46, dmg: 112, gold: 320, xp: 220, size: 160, sprite: 'drake', color: '#F97316',
+    hp: 7800, speed: 215, r: 46, dmg: 148, gold: 720, xp: 260, size: 160, sprite: 'drake', color: '#F97316',
     scaling: false, heavy: true, name: { en: 'Inferno Drake', zh: '炼狱亚龙' }
   },
   void_mite: {
-    hp: 76, speed: 215, r: 14, dmg: 38, gold: 8, xp: 7, size: 44, sprite: 'void_mite', color: '#7C3AED',
+    hp: 210, speed: 235, r: 14, dmg: 56, gold: 28, xp: 12, size: 44, sprite: 'void_mite', color: '#7C3AED',
     scaling: false, heavy: false, name: { en: 'Void Grub', zh: '虚空巢虫' }
   },
   boss_void: {
-    hp: 7400, speed: 0, r: 78, dmg: 104, gold: 0, xp: 0, size: 270, sprite: 'boss_void', color: '#6D28D9',
+    hp: 19500, speed: 0, r: 78, dmg: 155, gold: 0, xp: 0, size: 270, sprite: 'boss_void', color: '#6D28D9',
     scaling: false, heavy: true, name: { en: 'Void Leviathan', zh: '虚空纳什巨兽' }
   }
 };

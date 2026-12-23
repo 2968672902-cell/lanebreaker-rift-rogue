@@ -1894,23 +1894,27 @@ export class GameEngine {
     // Phase II at 50% HP!
     if (boss.bossPhase === 1 && boss.hp <= boss.maxHp * 0.5) {
       boss.bossPhase = 2;
-      boss.patternCd = 1.0;
+      boss.patternCd = 0.7;
       this.hitstop = 0.16;
-      this.screenShake = 16;
+      this.screenShake = 18;
       sfx.roar();
-      this.rings.push({ x: boss.x, y: boss.y, r: 24, maxR: 380, color: '#A855F7', life: 0.65, maxLife: 0.65 });
+      this.rings.push({ x: boss.x, y: boss.y, r: 24, maxR: 420, color: '#A855F7', life: 0.65, maxLife: 0.65 });
       this.showBanner({ en: 'VOID LEVIATHAN — PHASE II ENRAGE!', zh: '虚空巨兽 · 二阶段狂暴！' }, 2.2);
+      // Immediate Phase II Void Grub & Rupture Spike shockwave!
+      this.spawnEnemy('void_mite', boss.x - 135, boss.y + 65, false);
+      this.spawnEnemy('void_mite', boss.x + 135, boss.y + 65, false);
+      this.spawnEnemy('void_mite', boss.x, boss.y + 125, false);
     }
 
     // Phase II Sweeping Void Gaze Beam
     if (boss.beamTimer > 0) {
       boss.beamTimer -= dt;
-      boss.beamAngle += dt * 0.92;
-      const len = 720;
+      boss.beamAngle += dt * 1.08;
+      const len = 740;
       const x2 = boss.x + Math.cos(boss.beamAngle) * len;
       const y2 = boss.y + Math.sin(boss.beamAngle) * len;
-      if (pointSegDist(this.player.x, this.player.y, boss.x, boss.y, x2, y2) < this.player.r + 12) {
-        this.hurtPlayer(Math.round(boss.dmg * 0.95), boss);
+      if (pointSegDist(this.player.x, this.player.y, boss.x, boss.y, x2, y2) < this.player.r + 14) {
+        this.hurtPlayer(Math.round(boss.dmg * 1.08), boss);
       }
       return;
     }
@@ -1921,19 +1925,19 @@ export class GameEngine {
       boss.patternIdx += 1;
 
       if (pat === 0) {
-        // High-speed Acid Spit Fan!
-        const n = boss.bossPhase === 2 ? 11 : 8;
+        // High-speed Double-Wave Acid Spit Fan + Shadow Snare Trap!
+        const n = boss.bossPhase === 2 ? 13 : 9;
         for (let i = 0; i < n; i++) {
-          const a = angle + (i - (n - 1) / 2) * 0.15;
+          const a = angle + (i - (n - 1) / 2) * 0.135;
           this.projectiles.push({
             id: this.nextId++,
             fromPlayer: false,
             kind: 'acid',
             x: boss.x,
             y: boss.y,
-            vx: Math.cos(a) * 340,
-            vy: Math.sin(a) * 340,
-            r: 9,
+            vx: Math.cos(a) * 390,
+            vy: Math.sin(a) * 390,
+            r: 10,
             dmg: boss.dmg,
             color: '#A855F7',
             life: 2.6,
@@ -1943,21 +1947,34 @@ export class GameEngine {
             trail: []
           });
         }
-        boss.patternCd = boss.bossPhase === 2 ? 0.95 : 1.25;
+        if (this.traps.length < 8) {
+          this.spawnGroundTrap(
+            'snare_trap',
+            clamp(this.player.x + this.rng.range(-90, 90), INNER.left + 70, INNER.right - 70),
+            clamp(this.player.y + this.rng.range(-80, 80), INNER.top + 70, INNER.bottom - 70),
+            38,
+            7.5,
+            Math.round(boss.dmg * 1.15)
+          );
+        }
+        boss.patternCd = boss.bossPhase === 2 ? 0.78 : 1.05;
       } else if (pat === 1) {
-        // Cho'Gath Q-style Erupting Void Crystal Spikes + Bubbling Acid Pool!
-        this.spawnGroundTrap(
-          'acid_pool',
-          clamp(this.player.x, INNER.left + 75, INNER.right - 75),
-          clamp(this.player.y, INNER.top + 75, INNER.bottom - 75),
-          82,
-          5.0,
-          Math.round(boss.dmg * 0.42)
-        );
-        const spikes = boss.bossPhase === 2 ? 4 : 3;
+        // Cho'Gath Q-style Erupting Void Crystal Spikes + 2 Bubbling Acid Pools!
+        const pools = boss.bossPhase === 2 ? 2 : 1;
+        for (let pIdx = 0; pIdx < pools; pIdx++) {
+          this.spawnGroundTrap(
+            'acid_pool',
+            clamp(this.player.x + (pIdx === 0 ? 0 : this.rng.range(-120, 120)), INNER.left + 75, INNER.right - 75),
+            clamp(this.player.y + (pIdx === 0 ? 0 : this.rng.range(-100, 100)), INNER.top + 75, INNER.bottom - 75),
+            88,
+            5.5,
+            Math.round(boss.dmg * 0.48)
+          );
+        }
+        const spikes = boss.bossPhase === 2 ? 5 : 4;
         for (let i = 0; i < spikes; i++) {
           const ang = (i * Math.PI * 2) / Math.max(1, spikes - 1);
-          const ox = i === 0 ? 0 : Math.cos(ang) * 110;
+          const ox = i === 0 ? 0 : Math.cos(ang) * 115;
           const oy = i === 0 ? 0 : Math.sin(ang) * 95;
           this.zones.push({
             id: this.nextId++,
@@ -1965,44 +1982,45 @@ export class GameEngine {
             fromPlayer: false,
             x: clamp(this.player.x + ox, INNER.left + 60, INNER.right - 60),
             y: clamp(this.player.y + oy, INNER.top + 60, INNER.bottom - 60),
-            r: 66,
-            timer: 0.78,
-            maxTimer: 0.78,
-            dmg: Math.round(boss.dmg * 1.25),
+            r: 72,
+            timer: 0.7,
+            maxTimer: 0.7,
+            dmg: Math.round(boss.dmg * 1.32),
             color: '#C084FC'
           });
         }
-        boss.patternCd = boss.bossPhase === 2 ? 1.15 : 1.45;
+        boss.patternCd = boss.bossPhase === 2 ? 0.92 : 1.18;
       } else if (pat === 2) {
-        // Void Rift Fissure Cross-Lines + Void Grub Summon!
+        // 3-Way Void Rift Fissure Fan + Void Grub Summon!
         const mites = this.enemies.filter((e) => e.kind === 'void_mite').length;
-        if (mites < 4) {
-          this.spawnEnemy('void_mite', boss.x - 115, boss.y + 70, false);
-          this.spawnEnemy('void_mite', boss.x + 115, boss.y + 70, false);
+        if (mites < 5) {
+          this.spawnEnemy('void_mite', boss.x - 125, boss.y + 70, false);
+          this.spawnEnemy('void_mite', boss.x + 125, boss.y + 70, false);
         }
-        for (const offset of [-0.38, 0.38]) {
+        const offsets = boss.bossPhase === 2 ? [-0.46, 0, 0.46] : [-0.36, 0.36];
+        for (const offset of offsets) {
           this.zones.push({
             id: this.nextId++,
             kind: 'rift_line',
             fromPlayer: false,
             x: boss.x,
             y: boss.y,
-            r: 36,
+            r: 38,
             angle: angle + offset,
-            length: 480,
-            width: 58,
-            timer: 0.75,
-            maxTimer: 0.75,
-            dmg: Math.round(boss.dmg * 1.2),
+            length: 520,
+            width: 62,
+            timer: 0.68,
+            maxTimer: 0.68,
+            dmg: Math.round(boss.dmg * 1.28),
             color: '#C084FC'
           });
         }
-        boss.patternCd = boss.bossPhase === 2 ? 1.15 : 1.45;
+        boss.patternCd = boss.bossPhase === 2 ? 0.92 : 1.2;
       } else {
         // Phase II Sweeping Void Gaze Beam!
-        boss.beamAngle = angle - 0.95;
-        boss.beamTimer = 2.0;
-        boss.patternCd = 1.0;
+        boss.beamAngle = angle - 1.05;
+        boss.beamTimer = 2.15;
+        boss.patternCd = 0.85;
         this.addFloat(boss.x, boss.y - 76, 'VOID GAZE!', '#E879F9', 18);
       }
     }
@@ -2489,8 +2507,22 @@ export class GameEngine {
     }
 
     sfx.doorOpen();
+    sfx.coin();
     this.score += 500;
-    this.showBanner({ en: 'ROOM CLEARED — RUNE AUGMENT READY!', zh: '房间清空 · 选择符文强化！' }, 1.6);
+
+    // Generous Room-Clear Gold Bounty so players can build 3-5 full Legendaries across a 3-min run!
+    const baseBounty =
+      room.type === 'drake' || room.type === 'turret'
+        ? 560
+        : room.type === 'jungle_red' || room.type === 'jungle_blue'
+          ? 420
+          : 320;
+    const bounty = Math.round(baseBounty * this.player.stats.goldGain);
+    this.player.gold += bounty;
+    this.player.goldEarned += bounty;
+    this.addFloat(this.player.x, this.player.y - 34, `+${bounty}g CLEAR BOUNTY!`, '#FACC15', 16);
+
+    this.showBanner({ en: `ROOM CLEARED (+${bounty}g) — RUNE AUGMENT READY!`, zh: `房间清空 (+${bounty}g) · 选择符文强化！` }, 1.6);
     this.pendingDraftAfterClear = true;
     this.clearPauseTimer = 0.7;
   }

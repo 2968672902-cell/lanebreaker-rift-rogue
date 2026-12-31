@@ -40,6 +40,9 @@ We decoupled the deterministic 60Hz game simulation (`src/game/engine.ts`, seede
 - **100% Original IP & Asset Compliance**: Ensuring zero Riot Games official names, models, art, or audio while delivering unmistakable MOBA tactical feel—achieved by combining original champion lore, CC0 KayKit/Quaternius 3D models, Gemini-generated textures, and procedural Web Audio SFX.
 - **Pacing a Complete MOBA Arc into ≤ 3 Minutes**: Balancing 2× auto-attack tempo, room-clear gold bounties (`+320g–+560g`), and a threatening 19,500 HP 2-phase final boss so a full run feels intense and complete inside 180 seconds.
 
+### About the Builder
+Designed and built by a **Level 388** veteran MOBA player who peaked at **Grandmaster (267 LP, 52% win rate across 456 Solo/Duo games)** and earned the **Arena God (`斗魂竞技场之神`)** augment mastery title. Decades-deep instincts for kiting rhythm, Flash dodging, objective snowballing, and Prismatic/Gold/Silver augment synergies drove us to distill that unmistakable Rift thrill into a **100% original-IP**, sub-3-minute 3D event-booth roguelike.
+
 ### Licensing & Originality Compliance
 - Code, GLSL shaders & Web Audio SFX: **MIT License** (`LICENSE`).
 - 3D GLB models: **KayKit** & **Quaternius** (**CC0 1.0 Public Domain**).

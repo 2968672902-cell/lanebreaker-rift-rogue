@@ -45,6 +45,10 @@ npm run build   # Strict TypeScript check + production bundle (~49.7 MB)
 - **Simulation / Rendering Decoupling**: Deterministic game loop (`src/game/engine.ts`), seeded PRNG (`rng.ts`), map generator (`mapgen.ts`), and stat/recipe calculator (`stats.ts`) are completely decoupled from `Three.js` (`renderer3d.ts`, `models3d.ts`) and React HUD (`src/components/`), enabling fast sub-second Vitest verification inside JetBrains WebStorm / IntelliJ IDEA.
 - **JetBrains Integration**: Uses WebStorm / IntelliJ IDEA run configurations (`.idea/runConfigurations/`) for one-click Vite dev server, Vitest test runner, and strict `tsc --noEmit && vite build` validation.
 
+## About the Builder
+
+Designed and engineered by a **Level 388** veteran MOBA player who peaked at **Grandmaster (267 LP, 52% WR over 456 Solo/Duo games)** and earned the **Arena God (`斗魂竞技场之神`)** augment mastery title. Those years of high-elo kiting, Flash spacing, objective timing, and augment synergy theorycrafting directly inspired **LANEBREAKER**'s fast 2× combat tempo, 24 Rune Augments, Fountain recipe shop, and 100% original-IP booth gameplay.
+
 ## Licensing & Compliance
 
 - Source code, GLSL shaders & procedural SFX: [MIT License](./LICENSE) — 100% original champion/monster/item/augment names and artwork, compliant with Riot Games General Developer Policies.
